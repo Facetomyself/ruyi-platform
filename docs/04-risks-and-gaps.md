@@ -155,6 +155,8 @@ Python 层 19 文件是明文，但 `dist/js.exe`（49.5 MB，含 38 个浏览�
 
 ### A4 · RuyiTrace 内核 domtrace 源码缺失
 
+> **已被实况取代（2026-12-01 核对）**：本条「源码缺失、建议跑方案 A」是早期结论，现已不成立。domtrace 的**还原源码已存在**于 `ruyitrace` 仓 `domtrace/`（`binding/`、`config/`、`trace/`、`patches/v2/`，含 13 类记录写入器），补丁在 host185 真实 Firefox 159 构建中编过 `dom/bindings` 全部 42 个目标文件（见该仓 CHANGELOG 2026-11-20），aarch64 完整 domtrace 内核亦已 `complete 0`（见 `13-ruyitrace-progress.md`）。下面原文保留作早期调查记录；现行取用与构建以 [`14-source-handoff.md`](14-source-handoff.md) 为准。
+
 ```bash
 grep -r 'domtrace' RuyiTrace/app-3.5.0/resources/kernel/ --include='*.py' --include='*.c' -l | head
 # → 无输出
