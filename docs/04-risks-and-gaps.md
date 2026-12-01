@@ -52,10 +52,17 @@ sha256sum artifacts/receipts/ruyihttp-0.9.4/qualification.json artifacts/receipt
 | **已探明 · 吊销机制范围（R416）** | [R416](../artifacts/receipts/ruyijs-linux-revocation-scope-r416/validation.json)：OCSP 可链接（`CERT_CheckOCSPStatus`），CRL 声明在头文件但未导出。 | **未实施吊销判定**；OCSP 需在线响应器，工作量大于解码路径。CRL 需重编 NSS。 |
 | **已验 · 炸弹经 TLS 链路（R415）** | [R415](../artifacts/receipts/ruyijs-linux-bomb-e2e-r415/validation.json)：真实服务端发炸弹，br 与 zstd 都在链路上以准确理由拒绝。 | 剩余缺口是 CA 信任、吊销、PKIX、h2、QUIC、ARM64。 |
 | **已验 · 炸弹边界（R414）** | [R414](../artifacts/receipts/ruyijs-linux-bomb-bounds-r414/validation.json)：br 与 zstd 均拒绝 50 MiB 炸弹且理由准确；修掉 brotli 误报"无效"的问题。 | 链路层炸弹未验；OCSP/CRL、默认根库、PKIX、h2、QUIC、ARM64 仍未签收。 |
-| **已验 · zstd 端到端（R410）** | [R410](../artifacts/receipts/ruyijs-linux-zstd-e2e-r410/validation.json)：进入 wheel，按协商返回并解出原文，200。 | 压缩编码这块（gzip/deflate/br/zstd）**已完成**。剩余缺口是 CA 信任、吊销、PKIX、h2、QUIC、ARM64。 | [R409](../artifacts/receipts/ruyijs-linux-zstd-decode-r409/validation.json)：树内源码可编出并解出独立编码器数据，`-DZSTD_DISABLE_ASM` 必需。 | **完全未接入产品**：不进 `tls.py`、不进 wheel、协商未变。与 brotli 的差距就在这里。 |
+| **已验 · zstd 端到端（R410）** | [R410](../artifacts/receipts/ruyijs-linux-zstd-e2e-r410/validation.json)：进入 wheel，按协商返回并解出原文，200。 | 压缩编码这块（gzip/deflate/br/zstd）**已完成**。剩余缺口是 CA 信任、吊销、PKIX、h2、QUIC、ARM64。 |
+| **历史 · R409（已被上一行取代）** | [R409](../artifacts/receipts/ruyijs-linux-zstd-decode-r409/validation.json)：树内源码可编出并解出独立编码器数据，`-DZSTD_DISABLE_ASM` 必需。 | **完全未接入产品**：不进 `tls.py`、不进 wheel、协商未变。与 brotli 的差距就在这里。 |
 | **已验 · brotli 端到端（R408）** | [R408](../artifacts/receipts/ruyijs-linux-br-e2e-r408/validation.json)：真实服务端按协商返回 brotli，JS `fetch()` 解出原文，200。 | zstd 未做；OCSP/CRL、默认根库、PKIX、h2、QUIC、ARM64 仍未签收。 |
-| **已验 · brotli 已打包（R407）** | [R407](../artifacts/receipts/ruyijs-linux-brotli-packaged-r407/validation.json)：库进入 wheel，声明 `br`，经**包内 API** 解出独立编码器数据。 | 真实 `br` 响应经 TLS 端到端未验；zstd 未做。 | [R406](../artifacts/receipts/ruyijs-linux-brotli-wiring-r406/validation.json)：`tls.py` 与打包映射已改好，27 个测试通过；wheel 构建因 brotli 源码不在密封 SDK 中而失败。 | 需把 `modules/brotli` 放进构建可见位置；`br` 端到端仍未验。 |
-| **已验 · brotli 解码库（R405）** | [R405](../artifacts/receipts/ruyijs-linux-brotli-decode-r405/validation.json)：独立编码器压缩的数据被树内源码编出的解码器正确解出，逐字节断言通过。 | **仅覆盖解码库**；接入 `tls.py`、打包、真实 `br` 响应端到端、zstd 均未做。 | [R404](../artifacts/receipts/ruyijs-linux-brotli-roundtrip-r404/validation.json)：改用后台作业突破长命令限制；找到根因——头文件是符号链接，`cp -r` 复制了链接。`cp -L` 修复已备好。 | decode 仍未证明；同类问题 R358 曾遇过。 | [R403](../artifacts/receipts/ruyijs-linux-brotli-roundtrip-r403/validation.json)：拆成最短步骤后，单挂载仅 `ls` 可返回，**编译仍每次超时**；本机 aarch64 无法代验。状态已就绪，只差一次能撑住的编译。 | 阻塞是链路时长，非产品缺陷。 | [R402](../artifacts/receipts/ruyijs-linux-brotli-roundtrip-r402/validation.json)：库已编出、测试与数据就绪；阻塞是**链路无法维持长命令**（短命令 12/20 可达），非产品缺陷。 | 待链路可用即可执行，无需重建。 | [R400](../artifacts/receipts/ruyijs-linux-brotli-roundtrip-r400/validation.json) / [R401](../artifacts/receipts/ruyijs-linux-brotli-roundtrip-r401/validation.json)：库已编出但解码未证明；R401 把报错来源定位到**宿主机** `/usr/bin/sh` 缺失而非镜像。 | 下一步应先确认宿主机 shell 布局，再用当初编库成功的那条命令形态运行。 | [R400](../artifacts/receipts/ruyijs-linux-brotli-roundtrip-r400/validation.json)：库已编出（187,456 字节）但**未证明能解码**；工具链镜像的 clang 路径在 `--entrypoint` 下无法解析，取证物已备好待续。 | 这是当前最接近可交付的一项，只差一次成功的编译-运行；源码、测试数据、脚本均已就位。 |
+| **已验 · brotli 已打包（R407）** | [R407](../artifacts/receipts/ruyijs-linux-brotli-packaged-r407/validation.json)：库进入 wheel，声明 `br`，经**包内 API** 解出独立编码器数据。 | 真实 `br` 响应经 TLS 端到端未验；zstd 未做。 |
+| **历史 · R406（已被上一行取代）** | [R406](../artifacts/receipts/ruyijs-linux-brotli-wiring-r406/validation.json)：`tls.py` 与打包映射已改好，27 个测试通过；wheel 构建因 brotli 源码不在密封 SDK 中而失败。 | 需把 `modules/brotli` 放进构建可见位置；`br` 端到端仍未验。 |
+| **已验 · brotli 解码库（R405）** | [R405](../artifacts/receipts/ruyijs-linux-brotli-decode-r405/validation.json)：独立编码器压缩的数据被树内源码编出的解码器正确解出，逐字节断言通过。 | **仅覆盖解码库**；接入 `tls.py`、打包、真实 `br` 响应端到端、zstd 均未做。 |
+| **历史 · R404（已被上一行取代）** | [R404](../artifacts/receipts/ruyijs-linux-brotli-roundtrip-r404/validation.json)：改用后台作业突破长命令限制；找到根因——头文件是符号链接，`cp -r` 复制了链接。`cp -L` 修复已备好。 | decode 仍未证明；同类问题 R358 曾遇过。 |
+| **历史 · R403（已被上一行取代）** | [R403](../artifacts/receipts/ruyijs-linux-brotli-roundtrip-r403/validation.json)：拆成最短步骤后，单挂载仅 `ls` 可返回，**编译仍每次超时**；本机 aarch64 无法代验。状态已就绪，只差一次能撑住的编译。 | 阻塞是链路时长，非产品缺陷。 |
+| **历史 · R402（已被上一行取代）** | [R402](../artifacts/receipts/ruyijs-linux-brotli-roundtrip-r402/validation.json)：库已编出、测试与数据就绪；阻塞是**链路无法维持长命令**（短命令 12/20 可达），非产品缺陷。 | 待链路可用即可执行，无需重建。 |
+| **历史 · R400 / R401（已被上一行取代）** | [R400](../artifacts/receipts/ruyijs-linux-brotli-roundtrip-r400/validation.json) / [R401](../artifacts/receipts/ruyijs-linux-brotli-roundtrip-r401/validation.json)：库已编出但解码未证明；R401 把报错来源定位到**宿主机** `/usr/bin/sh` 缺失而非镜像。 | 下一步应先确认宿主机 shell 布局，再用当初编库成功的那条命令形态运行。 |
+| **历史 · R400（已被上一行取代）** | [R400](../artifacts/receipts/ruyijs-linux-brotli-roundtrip-r400/validation.json)：库已编出（187,456 字节）但**未证明能解码**；工具链镜像的 clang 路径在 `--entrypoint` 下无法解析，取证物已备好待续。 | 这是当前最接近可交付的一项，只差一次成功的编译-运行；源码、测试数据、脚本均已就位。 |
 | **未做 · 压缩编码覆盖（已被 R391 缓解）** | 当前只解 gzip 与 deflate；`Content-Encoding: br` 与 `zstd` 会被明确拒绝而不是静默返回错误内容。 | 真实服务端常返回 `br`，缺失意味着部分站点不可用。**R398/R399 实测**：固定构建未编译解码器（`modules/brotli/` 只有 5 个编码器 `.o`，`dist/` 内 brotli 文件 0 个），**但解码器源码随树存在**（`dec/` 6 个 `.c`、`common/` 6 个 `.c`）。R399 用这些源码成功编出 `libbrotlidec.so`（187,456 字节）。所以先前"需引入完整源码"的判断也不准确——源码就在树内，正确说法是**未编译、未接入打包**。 |
 | **已验 · 解压安全** | [R383](../artifacts/receipts/ruyijs-linux-decode-r383/validation.json)：压缩流后多余字节、双成员、deflate+垃圾均拒绝；100 MiB 压缩炸弹被 8 MiB 上限拦住。 | 只覆盖 gzip/deflate；brotli、zstd 未实现。 |
 | **已验 · 证书链元素校验** | [R382](../artifacts/receipts/ruyijs-linux-chain-elements-r382/validation.json)：每个元素都验 DER 标签与长度，11 项畸形矩阵 0 不符；名字解析与摘要解析对畸形数据结论一致。 | 只覆盖结构合法性，不涉及 RFC 5280 路径语义（该引擎在本构建缺失）。 |
@@ -87,6 +94,8 @@ sha256sum artifacts/receipts/ruyihttp-0.9.4/qualification.json artifacts/receipt
 下列 A/B/C/D 条目保留原始调查和纠错过程。编号数量不是当前未完成项计数；例如 B3 的 backports 与 D2 的六项 Windows 假设在 [HTTP 状态账本](../STATUS.yaml) 已列为关闭。
 
 ---
+
+> 以下 A–D 级条目保留 2026-11-19 原调查时的本机路径与命令（如 `RuyiHttp/repo/…`、`/tmp/…`），按 [conventions.md §6](../conventions.md) 原样留痕，不再当作可复制命令。当前开发位置见 [conventions.md §13](../conventions.md)。
 
 ## A 级：会阻断 Linux 适配
 
@@ -321,6 +330,24 @@ cd RuyiHttp/repo && /tmp/ruyivenv/bin/python -m unittest discover -s tests
 
 早期 ARM64 fixture 只提供有界租约证据；[生产矩阵](../projects/ruyi-mcp/LIVE-MATRIX.md)另验双架构 CLI 同镜像和跨机 SSH stdio。Firefox 意外退出与复用同一客户端在新 run 恢复，只验了 ARM64 CLI；原 run 仍为失败且未封存。Electron Alpha 与实体面板、本地人工 IME 的边界见[页首分项](#当前交付缺口)。
 
+## 阻塞项编号对照
+
+`STATUS.yaml` 的 `projects.<name>.blocked_by` 只能引用下表编号；`python3 -B scripts/verify-status.py` 逐项核对。状态列照抄 `STATUS.yaml`，不在本文另写一份判断。
+
+| 编号 | STATUS 状态 | 级别 | 标题 | 说明位置 |
+| --- | --- | --- | --- | --- |
+| `D-MCP` | verified_bounded_cli_ssh_recovery_and_separate_electron_alpha | D | Linux 生产 Trace owner 同会话验收 | 本文 §D-MCP |
+| `A2` | target_specific_abi_floor | A | Linux 原生库要求 glibc 2.38 | 本文 §A2 |
+| `B3` | closed | B | backports 导入写法与 pyproject 声明不一致 | 本文 §B3 |
+| `C1` | resolved_source_of_truth | C | domtrace 开关数量文档不一致（69/67/74） | 本文 §C1 |
+| `C2` | resolved_by_reader_layer | C | MOZ_DOM_HTTP_PACKET_TRACE_MAX_PENDING 幽灵开关 | 本文 §C2 |
+| `C3` | historical_wheel_provenance_open | C | 内部 wheel 溯源链断裂 | 本文 §C3 |
+| `D2` | closed | D | 契约测试 6 项 Windows 假设 | 本文 §D2 |
+| `D3` | historical_wheel_gap_candidate_has_offline_tests | D | 内部 ruyijs wheel 无测试套件 | 本文 §D3 |
+| `L2-gap` | historical_win64_snapshot_not_r353_blocker | B | 内部 wheel 落后上游 0.4.1 的 4 个平台化文件 | `STATUS.yaml` 的 `blockers.L2-gap` |
+| `R-ruyijs` | offline_amd64_verified_parity_and_distribution_open | B | ruyijs 内部版原生壳需还原（js.exe 49.5MB）——已在进行 | `STATUS.yaml` 的 `blockers.R-ruyijs` |
+| `L4` | original_win64_source_unavailable_scoped_linux_runtime_verified | A | domtrace 内核源码缺失，需反编译还原 | `STATUS.yaml` 的 `blockers.L4` |
+
 ## 历史决策清单（原始建议；当前选择见页首）
 
 | # | 决策项 | 选项 | 建议 | 阻塞什么 |
@@ -353,3 +380,6 @@ cd RuyiHttp/repo && /tmp/ruyivenv/bin/python -m unittest discover -s tests
 | 初版 | 预估 RuyiJS Linux 适配为「中（重编 js 壳）」 |
 | 二次更正 | 曾判定「Python 层覆盖上游 4 个文件即可」。**再更正**：`ff-ruyijs` 是 public fork，只作 PR 目标与反编译对照，**不作内部基线**。内部版 `js.exe` 需反编译还原，见 `06-ruyijs-inner.md`。 |
 | **定论** | Python 层改动小（19 文件仅 5 处差异）；**真正成本在 `js.exe` 反编译**（49.5 MB C++）。Linux 适配的成败取决于原生壳能否还原。 |
+| 2026-12-01 · 表格整理 | 历史分项表中 R410、R407、R405 三行各把 2 到 6 个回执挤进同一行（单行 5 到 13 个单元格）。已拆为独立行，内容和顺序不变；R409 行的“完全未接入产品”被 R410 取代，已在行首标注。 |
+| 2026-12-01 · RuyiJS 阻塞项 | ~~`projects.ruyijs.blocked_by` 含 `A2`~~：A2 测的是早期 RuyiHttp amd64 原生库的 glibc 下限，本文 A2 段已更正范围，RuyiJS 按自己的制品验收。已从 `blocked_by` 移除，`blockers.A2` 条目保留。 |
+| 2026-12-01 · 编号对照 | `STATUS.yaml` 的 `blocked_by` 引用了本文没有登记的 `R-ruyijs`、`L4`、`L2-gap`。新增「阻塞项编号对照」，编号与状态以 `STATUS.yaml` 为准。 |

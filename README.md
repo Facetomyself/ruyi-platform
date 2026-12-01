@@ -17,6 +17,8 @@ Ruyi 各组件的文档总入口：结构规划、源码还原与跨平台工程
 
 **跨项目结论以本仓为准**：版本矩阵、组件间 ABI 契约与交付缺口集中记录；项目自身的构建方法以各组件手册为准。
 
+**开发与构建不在 DSH 上做**：ARM64 在 `oracle-reverse-dev`，AMD64 在 `host185`，规则见 [conventions.md §13](conventions.md)。
+
 ---
 
 ## 二、仓库拓扑
@@ -126,7 +128,7 @@ ruyi-platform/
 │   ├── README.md
 │   └── manifests/                4 份发布物记录（ruyijs ×2 / ruyitrace ×1）
 │
-├── scripts/                      ← 校验与反编译辅助脚本（15 个）
+├── scripts/                      ← 校验与反编译辅助脚本（24 个）
 ├── submodules/                   ← git submodule
 └── upstream/                     ← 只读参考（代码 gitignore，只留说明）
 ```
@@ -142,7 +144,7 @@ ruyi-platform/
 
 ## 五、写文档的硬规则
 
-详见 `conventions.md`，这里只列最关键的六条：
+详见 `conventions.md`，这里只列最关键的七条：
 
 1. **每个结论必须带可复现命令**。写「需要 glibc 2.38」，必须同时给 `objdump -T ... | grep GLIBC_` 的命令。
 2. **未知用 `Unknown` / `To be confirmed` / `Not yet documented`，不猜。** 反编译未完成的部分必须有明确进度标记。
@@ -150,6 +152,7 @@ ruyi-platform/
 4. **二进制只记 SHA256 与来源 URL**，不入 git。唯一例外是原生库（见 §六）。
 5. **修正必须留痕**：被推翻的判断不删除，改为删除线 + 「更正」段落 + 原因，并在 `docs/04-risks-and-gaps.md` 末尾「更正记录」表加一行。
 6. **文档里的路径一律相对仓库根**，绝对路径只出现在可执行命令块里。
+7. **开发、构建、测试在原生维护主机上做**：ARM64 用 `oracle-reverse-dev`，AMD64 用 `host185`；DSH 只做备份和 SSH 发令，只留源码与文档层面的文件（[conventions.md §13](conventions.md)）。
 
 ---
 

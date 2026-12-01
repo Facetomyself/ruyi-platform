@@ -19,8 +19,17 @@ def walk_md(root):
                 yield os.path.join(dirpath, name)
 
 
+def uninitialized_submodule(resolved):
+    rel = os.path.relpath(resolved, ROOT).split(os.sep)
+    if len(rel) < 2 or rel[0] != 'submodules':
+        return False
+    return not os.path.exists(os.path.join(ROOT, 'submodules', rel[1], '.git'))
+
+
 def main():
+    skip_submodules = '--skip-uninitialized-submodules' in sys.argv[1:]
     broken = []
+    skipped = 0
     total = 0
     for path in walk_md(ROOT):
         with open(path, encoding='utf-8') as fh:
@@ -35,6 +44,9 @@ def main():
             total += 1
             resolved = os.path.normpath(os.path.join(os.path.dirname(path), target))
             if not os.path.exists(resolved):
+                if skip_submodules and uninitialized_submodule(resolved):
+                    skipped += 1
+                    continue
                 broken.append((os.path.relpath(path, ROOT), target))
 
     for src, tgt in broken:
@@ -42,7 +54,8 @@ def main():
     if broken:
         print(f'\n{len(broken)} 个失效链接（共检查 {total} 个）')
         return 1
-    print(f'链接全部可解析（{total} 个）')
+    note = f'，另有 {skipped} 个指向未检出子模块，已跳过' if skipped else ''
+    print(f'链接全部可解析（{total} 个{note}）')
     return 0
 
 

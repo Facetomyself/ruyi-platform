@@ -1,4 +1,4 @@
-generated_at: '2026-11-27T14:05:48+08:00'
+generated_at: '2026-12-01T18:44:48+08:00'
 platform_repository:
   url: https://github.com/Facetomyself/ruyi-platform
   visibility: public
@@ -239,7 +239,6 @@ projects:
     tests: R433_arm64_published_wheels_clean_install_upgrade_active_full_rollback__R432_native_product_and_h3__R431_amd64_quic__R430_h2_companion
     phase: ARM64 R433 双 wheel 已正式发布并从实际下载物验证新装、R432 升级和 companion 移除。生产使用 r433-host1，完整 r432-host1 已实测回滚。R432 的原生编译及独立 H3 证据保留，JS 默认 HTTP/3 路由与跨发行版认证另验。
     blocked_by:
-    - A2
     - C3
     - D3
     - R-ruyijs
@@ -3150,10 +3149,19 @@ submodules:
     commit: 51852ce98804390a11ae326bd1205a5abf1a3eb6
     visibility: private
     state: added
+development_policy:
+  decided: '2026-12-01'
+  doc: conventions.md
+  adr: docs/adr/0006-development-hosts.md
+  arm64: oracle-reverse-dev
+  amd64: host185
+  dsh_role: backup_and_ssh_dispatch_only
+  dsh_platform_copy: source_and_docs_only
 docs_health:
-  total_markdown: 55
+  latest_full_verification: "2026-12-01 +08:00: full tier passed on the ARM maintenance host at platform commit 020b4a6958e7fbac753ed2b80d59e3392f31d841 (ok, evidencePassed, sourceVerified); evidence root is the ARM private evidence archive, not the platform clone's parent."
+  total_markdown: 56
   total_cpp_files: 62
-  total_scripts: 22
+  total_scripts: 24
   reproduce_manual: REPRODUCE.md
   last_full_verification: '2026-11-27 14:04 +08:00: six first-level gitlinks; catalog, repo and full passed on ARM. DOM v0.3.1 annotated tag, release source blobs and three platform evidence copies match. Host v0.3.0 entry still passed real redirect/CSP. Existing JS: 165 blocks, 76 repository copies, 77 secondary digests.'
   previous_site_verification: '2026-11-26 +08:00: 60 byte-indexed site operations receipts; real two-slot Docker reloads, independent public desktop A/B, guarded upgrade, rollback, SIGKILL recovery, and 7 streamed GitHub assets. Original ARM product and amd64 receipts retained.'

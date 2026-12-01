@@ -278,7 +278,7 @@ ARM 编译工具为 Clang/LLD 19.1.1、Rust 1.100.0、cbindgen 0.29.4；CLI 运�
 | ruyi-mcp | [Facetomyself/ruyi-mcp](https://github.com/Facetomyself/ruyi-mcp) | `linux` | `df0db8545a3f75461627a3f45c5bca8668211ea7` |
 
 ```bash
-cd /var/lib/dsh/Ruyi/ruyi-platform
+cd [平台克隆根目录]
 git ls-tree HEAD -- submodules/ruyi-mcp
 git config -f .gitmodules --get submodule.submodules/ruyi-mcp.branch
 node -p "JSON.stringify(require('./submodules/ruyi-mcp/package.json').engines)"

@@ -9,6 +9,15 @@
 
 ---
 
+> **更正（2026-12-01）**：下文第一至九节的数字是 2026-11-19 的快照，现状如下，原文按 [conventions.md §6](conventions.md) 保留。
+>
+> | 项 | 快照值 | 现状 | 复现命令 |
+> | --- | --- | --- | --- |
+> | 一级子模块 | 3 个 | 6 个 | `git ls-tree HEAD:submodules` |
+> | 校验脚本 | 15 个 | 24 个 | `ls scripts/*.py scripts/*.sh \| wc -l` |
+> | 平台测试 | 38 项（domtrace 19 + ruyihttp 19） | 17 个测试文件，118 个用例 | `python3 -B -m unittest discover -s tests`（需六个子模块检出） |
+> | `verify-pins.sh` | 七节全绿 | 分 `--catalog`、`--repo`、`--full` 三档，见[复现手册](REPRODUCE.md#2-按取得的材料运行校验) | `bash scripts/verify-ci.sh`（仓库层，无需子模块） |
+
 ## 一、仓库现状
 
 | 项 | 数量 |
@@ -245,7 +254,7 @@ RuyiTrace 的 39bfd14c 在官方仓库 git fetch 失败
 
 ### 判定
 
-**继续在本仓内找活干，边际收益趋近于零。** 这符合目标里「避免钻牛角尖」的要求：
+~~**继续在本仓内找活干，边际收益趋近于零。**~~ **更正（2026-12-01）**：该判定写于 2026-11-19 的外部条件下。此后 `host185`（x86-64）与 `oracle-reverse-dev`（ARM64）可用，R352 到 R433 的原生编译、安装与回滚回执已在[缺口文档](docs/04-risks-and-gaps.md)登记。 这符合目标里「避免钻牛角尖」的要求：
 识别出瓶颈不在仓库内容，而在外部资源。
 
 下一轮如果有新条件（机器 / Windows / 样本），从 `docs/10-build-runbook.md` 或

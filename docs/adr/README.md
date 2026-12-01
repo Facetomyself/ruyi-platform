@@ -7,6 +7,7 @@
 | [0003](0003-public-catalog-private-gitlinks.md) | 现有平台父仓公开，组件仓权限分别保留 | 已接受；现行组件清单见 [0005](0005-ruyidom-gitlink.md) |
 | [0004](0004-open-ruyijs-gitlink.md) | 公开 RuyiJS fork 作为独立一级 gitlink 接入 | 已接受 |
 | [0005](0005-ruyidom-gitlink.md) | 私有 RuyiDOM 作为第六个一级 gitlink 接入 | 已接受 |
+| [0006](0006-development-hosts.md) | 开发与构建只在原生维护主机，DSH 只做备份和发令 | 已接受 |
 
 ## 写 ADR 的规则
 

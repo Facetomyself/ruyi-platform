@@ -79,8 +79,12 @@ git -c submodule.recurse=false submodule update --init --checkout
 bash scripts/verify-pins.sh --repo
 
 # 证据根包含 deliverables/ 与 acceptance/；路径可独立于平台 clone
-RUYI_PLATFORM_EVIDENCE_ROOT=/var/lib/dsh/Ruyi bash scripts/verify-pins.sh --full
+RUYI_PLATFORM_EVIDENCE_ROOT=[证据根绝对路径] bash scripts/verify-pins.sh --full
 ```
+
+不指定证据根时，默认取平台克隆目录的**上一级**。把平台克隆放在维护主机的 `maintenance/ruyi-platform` 时，上一级不含 `deliverables/`，`--full` 会对每个外部原件报 `external evidence missing`，这是路径问题，不是证据损坏。ARM 维护主机用它的维护入口运行，入口自带证据根。
+
+校验时用 `python3 -B`，或设置 `PYTHONDONTWRITEBYTECODE=1`。干净检出里留下 `__pycache__` 会被维护入口当作忽略输入拒绝。仓库层一次跑完用 `bash scripts/verify-ci.sh`；它不需要子模块和外部证据。
 
 准备 `--repo` 的输入时优先使用新目录，避免改变现有开发树。历史 Win64 原包有独立门禁：`python3 -B scripts/verify-manifests.py` 分别统计实物匹配、缺件跳过、失败；交付承诺包含全部原包时加 `--require-local`，缺一件即返回非零。三档平台校验都属于核对版本和既有证据，而非现场重建浏览器。
 
@@ -138,7 +142,7 @@ SKIP  .../artifacts/analysis/domtrace/switches.json 不存在（需要先跑 scr
 这一步需要 `xul.dll`（约 187 MB），从 RuyiTrace 发布包取：
 
 ```bash
-cd /var/lib/dsh/Ruyi/ruyi-platform
+cd [平台克隆根目录]
 
 # 1. 放二进制（gitignore，不入库）
 mkdir -p artifacts/binaries/ruyitrace

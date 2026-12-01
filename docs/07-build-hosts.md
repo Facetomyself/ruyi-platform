@@ -1,5 +1,7 @@
 # 构建主机与运行时来源（2026-11-19）
 
+> **现行开发与构建位置见 [conventions.md §13](../conventions.md)**：ARM64 在 `oracle-reverse-dev`，AMD64 在 `host185`，DSH 只做备份和发令。下文是 2026-11-19 的调查，保留原样。
+
 > **本文经过更正。** 初版写成「需要在服务器上编 SpiderMonkey」，那是多余的一步——
 > Linux 版运行时在 ff-ruyijs v0.4.1 的 wheel 里已经有构建好的产物。
 
