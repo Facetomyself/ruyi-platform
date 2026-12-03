@@ -79,3 +79,9 @@
 - Existing ARM host entry `r433-host1` completed its installed `ruyijs verify` profile: runtime/DOM, Worker, SHA-256, TLS pin positive/negative, and QUIC ABI gates passed. This is a baseline check of installed R433, not a rebuild from 4616211.
 - Machine-readable update receipt: `ruyijs-inner/docs/wheel-updates/4616211-update-analysis.json` (wheel SHA256 `887b2e5e0303bbb8964a4e67c0a4a2651a2a2a0bd6ef315b7203486d0b4f8635`).
 - Decision remains to keep the Windows wheel as immutable input; the Win named-pipe/runtime selector and DLLs do not replace POSIX ARM or Darwin implementations. New ARM/Mac runtime promotion awaits platform-specific rebuild gates.
+
+## 2026-12-03 — Native ARM64 and Darwin rebuild qualification
+
+- Linux AArch64 rebuilt the shell from maintenance commit `951d7ac`, recompiling 45 affected translation units and linking 1,223 pinned objects. The separately rebuilt C ABI client and the shell passed 14 independent checks in the existing R433 consumer image.
+- Darwin arm64 rebuilt and packaged commit `835b3c8`. The packaged runtime passed Context, offline DOM, Blob Worker, SHA-256 and native library load checks. All 539 archive members were hash-checked against the extracted files.
+- The private maintenance branch records the two release locks and smoke receipts under `docs/wheel-updates/` at commit `d2b5b40`. The ARM evidence covers native binaries in the R433 consumer environment. The Darwin evidence covers the ZIP with maintained Python bindings supplied alongside it.
