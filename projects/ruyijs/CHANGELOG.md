@@ -38,3 +38,8 @@
 ## 2026-12-03 — Candidate lock latest source binding
 
 - Candidate lock `source_tree` now points to maintained source commit `9a1fc2c`, the commit immediately preceding this lock correction. Candidate status remains non-releasable until the full Darwin shell and smoke gates pass.
+
+## 2026-12-03 — Darwin candidate artifact verifier
+
+- Added `ci/darwin_arm64/verify_candidate.py` to the internal branch. Against the Mac `dist/necko_tls` directory it verified both locked native artifact hashes and reported `darwin_candidate_lock=valid`.
+- The verifier preserves `candidate-not-releasable`; it does not accept a missing `dist/js` or bypass the shell/WebCrypto gates.
