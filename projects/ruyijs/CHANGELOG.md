@@ -68,3 +68,8 @@
 - Archived Windows source wheel identity: `ruyijs-0.2.2+inner.4616211-py3-none-win_amd64.whl`, 47,446,245 bytes, SHA256 `887b2e5e0303bbb8964a4e67c0a4a2651a2a2a0bd6ef315b7203486d0b4f8635`.
 - Inventory contains 1,581 runtime hash entries. The wheel is archived as an input/reference; its Win64 native binaries are not copied into ARM/Linux or Mac/Darwin runtime trees.
 - Internal branch documentation: `docs/wheel-updates/4616211.md`; native ARM/Mac rebuild and smoke remain separate verification tasks.
+
+## 2026-12-03 — Wheel 4616211 compatibility comparison
+
+- Compared 62 non-vendor Python modules from the archived `0.2.2+inner.4616211` wheel against the current cross-platform source lane. The wheel adds/changes Windows-only engine and named-pipe/runtime-path behavior plus examples; the maintained lane keeps Darwin AF_UNIX and Linux POSIX implementations.
+- Decision: treat the wheel as immutable Windows reference/input. Do not copy its Win64 native files into ARM/Linux or Mac/Darwin. Native updates remain separate rebuilds with platform-specific donor, toolchain and smoke receipts.
