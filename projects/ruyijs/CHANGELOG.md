@@ -18,5 +18,5 @@
 
 ## 2026-12-03 — Native Necko ABI smoke
 
-- On ,  loaded the arm64 Necko core and QUIC libraries. Three core exports and four QUIC exports loaded;  returned .
-- Receipt: . Full RuyiJS shell/runtime acceptance remains open.
+- On `home-macmini`, `ctypes.CDLL` loaded the arm64 Necko core and QUIC libraries. Three core exports and four QUIC exports loaded; `necko_quic_version()` returned `neqo-0.32.0/nss-3.131`.
+- Receipt: `~/ruyi/receipts/ruyijs-inner/darwin-necko-native.json`. Full RuyiJS shell/runtime acceptance remains open.
