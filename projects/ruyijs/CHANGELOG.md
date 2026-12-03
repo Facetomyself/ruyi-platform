@@ -15,3 +15,8 @@
 - Native Necko core built at `dist/necko_tls/libnecko_core.dylib`; Mach-O arm64, dependencies and `_necko_*` exports verified. SHA256: `d29528e4d70eef891b1aa4b01590b6cd341019ef44ee8161f8e1ea1a372a3864`.
 - Native Necko QUIC built at `dist/necko_tls/libnecko_quic.dylib`; Mach-O arm64, `necko_quic_init`, `necko_quic_version`, `necko_quic_call`, and `necko_quic_set_decoder` verified. SHA256: `6bea8aef502120a87b33e3e241f2a7e5a37e0f87821f0f2cf531885be1828472`.
 - Full Darwin `dist/js` is not promoted: final shell link still requires private ECDSA/ECDH and complete CoreText metrics/glyph implementations. Runtime lock, installed smoke, and release package remain open.
+
+## 2026-12-03 — Native Necko ABI smoke
+
+- On ,  loaded the arm64 Necko core and QUIC libraries. Three core exports and four QUIC exports loaded;  returned .
+- Receipt: . Full RuyiJS shell/runtime acceptance remains open.
