@@ -34,3 +34,7 @@
 ## 2026-12-03 — Candidate lock source identity correction
 
 - Candidate Darwin lock now binds `source_tree` to maintained branch commit `19aaee7` (the native receipt/probe checkpoint) instead of an earlier documentation-only commit. Status remains `candidate-not-releasable` until the shell and smoke gates pass.
+
+## 2026-12-03 — Candidate lock latest source binding
+
+- Candidate lock `source_tree` now points to maintained source commit `9a1fc2c`, the commit immediately preceding this lock correction. Candidate status remains non-releasable until the full Darwin shell and smoke gates pass.
