@@ -55,3 +55,10 @@
 - Validated internal commit `718020c` on Mac: `dist/js` is Mach-O arm64; JS smoke `6*7 -> 42`; Context eval `1+1 -> 2`; Firefox 159 user agent and DOM object checks passed; crypto/subtle/digest APIs are present.
 - Darwin EC suite passed 72 fixed-vector/cross-verification checks. Candidate runtime archive contains 539 entries including `dist/js`, client dylib, Necko core, Necko QUIC, and donor xpcshell. Size: `102996109` bytes. SHA256: `51ca92f759aaf38835aac9e8526c4d231987f5e89254e7a8e97048563e9ee55e`.
 - Archive remains candidate-only until isolated install and promise-level WebCrypto gates complete; no production promotion is implied.
+
+## 2026-12-03 — Darwin candidate full shell and mode-safe install
+
+- Complete shell validated at internal commit `718020c`: arm64 `dist/js`, JS/Context/DOM/EC smoke, and 72-check EC fixed-vector suite passed.
+- Candidate runtime archive: 539 entries, size `102996109`, SHA256 `51ca92f759aaf38835aac9e8526c4d231987f5e89254e7a8e97048563e9ee55e`.
+- Added mode-safe installer `ci/darwin_arm64/install_runtime.py`; extracted candidate smoke restored executable modes and returned `42`. Corrected promise smoke returned `True` for AES-CBC-128 and ECDSA P-256 generation.
+- Candidate artifact hashes and native ABI records remain unchanged. Promotion lock status is retained until the release lock is regenerated against the final maintained source commit.
