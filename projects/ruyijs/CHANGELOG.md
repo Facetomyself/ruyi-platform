@@ -73,3 +73,9 @@
 
 - Compared 62 non-vendor Python modules from the archived `0.2.2+inner.4616211` wheel against the current cross-platform source lane. The wheel adds/changes Windows-only engine and named-pipe/runtime-path behavior plus examples; the maintained lane keeps Darwin AF_UNIX and Linux POSIX implementations.
 - Decision: treat the wheel as immutable Windows reference/input. Do not copy its Win64 native files into ARM/Linux or Mac/Darwin. Native updates remain separate rebuilds with platform-specific donor, toolchain and smoke receipts.
+
+## 2026-12-03 — 4616211 ARM baseline validation and update receipt
+
+- Existing ARM host entry `r433-host1` completed its installed `ruyijs verify` profile: runtime/DOM, Worker, SHA-256, TLS pin positive/negative, and QUIC ABI gates passed. This is a baseline check of installed R433, not a rebuild from 4616211.
+- Machine-readable update receipt: `ruyijs-inner/docs/wheel-updates/4616211-update-analysis.json` (wheel SHA256 `887b2e5e0303bbb8964a4e67c0a4a2651a2a2a0bd6ef315b7203486d0b4f8635`).
+- Decision remains to keep the Windows wheel as immutable input; the Win named-pipe/runtime selector and DLLs do not replace POSIX ARM or Darwin implementations. New ARM/Mac runtime promotion awaits platform-specific rebuild gates.
