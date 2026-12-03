@@ -25,3 +25,8 @@
 
 - Added candidate-only lock and gate plan in `ruyijs-inner/ci/darwin_arm64/`; it binds Firefox 159 commit, host, arm64 Necko core/QUIC hashes, required shell/runtime smoke, isolated install, and SHA256 inventory gates.
 - Candidate status remains `candidate-not-releasable` while ECDSA/ECDH, complete CoreText metrics/glyph support, ImageIO animation parity, and full `dist/js` link remain open.
+
+## 2026-12-03 — Darwin GlyphMask probe and native receipt refresh
+
+- Mac SDK CoreText/CoreGraphics probe passed for `CTFontCreatePathForGlyph` and an A8 `CGBitmapContext`; this validates the intended Darwin GlyphMask implementation surface without claiming glyph raster parity.
+- Native artifact receipt refreshed at `~/ruyi/receipts/ruyijs-inner/darwin-native-artifacts.json`. Complete shell link and WebCrypto/CoreText smoke remain open.
