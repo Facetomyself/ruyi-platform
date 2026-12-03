@@ -69,3 +69,17 @@ python3 tools/verify_structure.py \
 
 - 不复制 `ff-ruyijs/src/`（它是 public fork，只作对照）
 - 不追求 100% 还原，按 P0–P2 范围收敛
+
+## Mac native qualification layout (checked 2026-12-03)
+
+The native macOS qualification host is `home-macmini`, not a source-of-truth editing host. Keep the following roots separate:
+
+- `~/ruyi/sources/ruyijs-inner`: internal source checkout.
+- `~/ruyi/firefox-159`: Firefox 159 donor source.
+- `~/ruyi/builds/ruyijs-js-obj` and `~/ruyi/obj-darwin-aarch64`: donor and browser objdirs.
+- `~/ruyi/runtimes`: staged runtime only after acceptance.
+- `~/ruyi/packages`: release archives/wheels only.
+- `~/ruyi/receipts`: hashes, locks, and acceptance evidence.
+- `~/ruyi/tmp`: disposable overlays and fixtures.
+
+Verified native artifacts are kept under `dist/necko_tls` until runtime acceptance. Do not copy build outputs into source control. The Darwin shell link and final runtime smoke remain open.

@@ -6,3 +6,12 @@
 - 状态定级写入 `STATUS.yaml`
 - 校验脚本落地（`scripts/verify-*`）
 - 未决项登记到 `docs/04-risks-and-gaps.md`
+
+## 2026-12-03 — Mac mini M4 Darwin ARM64 native build checkpoint
+
+- Verified on `home-macmini` (`mengmadeMac-mini.local`, macOS 26.5.2, arm64): Firefox 159 SpiderMonkey donor `dist/bin/js` is a native arm64 Mach-O and the JS smoke `6*7` returned `42`.
+- Mac workspace is separated under `~/ruyi/sources`, `~/ruyi/builds`, `~/ruyi/runtimes`, `~/ruyi/packages`, `~/ruyi/receipts`, and `~/ruyi/tmp`; donor source/objdir remain outside the internal source checkout.
+- Darwin AF_UNIX frame roundtrip and C ABI export smoke passed. Internal Darwin preparation is maintained in `Facetomyself/ruyijs-inner` branch `dev/arm-maintenance`.
+- Native Necko core built at `dist/necko_tls/libnecko_core.dylib`; Mach-O arm64, dependencies and `_necko_*` exports verified. SHA256: `d29528e4d70eef891b1aa4b01590b6cd341019ef44ee8161f8e1ea1a372a3864`.
+- Native Necko QUIC built at `dist/necko_tls/libnecko_quic.dylib`; Mach-O arm64, `necko_quic_init`, `necko_quic_version`, `necko_quic_call`, and `necko_quic_set_decoder` verified. SHA256: `6bea8aef502120a87b33e3e241f2a7e5a37e0f87821f0f2cf531885be1828472`.
+- Full Darwin `dist/js` is not promoted: final shell link still requires private ECDSA/ECDH and complete CoreText metrics/glyph implementations. Runtime lock, installed smoke, and release package remain open.
