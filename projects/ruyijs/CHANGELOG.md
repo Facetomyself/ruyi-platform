@@ -62,3 +62,9 @@
 - Candidate runtime archive: 539 entries, size `102996109`, SHA256 `51ca92f759aaf38835aac9e8526c4d231987f5e89254e7a8e97048563e9ee55e`.
 - Added mode-safe installer `ci/darwin_arm64/install_runtime.py`; extracted candidate smoke restored executable modes and returned `42`. Corrected promise smoke returned `True` for AES-CBC-128 and ECDSA P-256 generation.
 - Candidate artifact hashes and native ABI records remain unchanged. Promotion lock status is retained until the release lock is regenerated against the final maintained source commit.
+
+## 2026-12-03 — Archive internal wheel 0.2.2+inner.4616211
+
+- Archived Windows source wheel identity: `ruyijs-0.2.2+inner.4616211-py3-none-win_amd64.whl`, 47,446,245 bytes, SHA256 `887b2e5e0303bbb8964a4e67c0a4a2651a2a2a0bd6ef315b7203486d0b4f8635`.
+- Inventory contains 1,581 runtime hash entries. The wheel is archived as an input/reference; its Win64 native binaries are not copied into ARM/Linux or Mac/Darwin runtime trees.
+- Internal branch documentation: `docs/wheel-updates/4616211.md`; native ARM/Mac rebuild and smoke remain separate verification tasks.
