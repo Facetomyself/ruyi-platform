@@ -49,3 +49,9 @@
 - Validated Mac scratch checkout at internal commit `718020c`: `dist/js` is Mach-O arm64, `6*7` returned `42`, `Context.eval("1+1")` returned `2`, `navigator.userAgent` and `typeof document` returned expected values.
 - Darwin EC backend fixed-vector suite passed: 72 checks and OpenSSL cross-verification. P-256 ECDSA generate/sign/verify, tampered-signature rejection, P-256 ECDH both directions, and JWK export were exercised.
 - The complete runtime is not promoted yet: isolated runtime staging/install and promise-level WebCrypto smoke remain open; candidate lock stays `candidate-not-releasable`.
+
+## 2026-12-03 — Complete Darwin shell and runtime candidate
+
+- Validated internal commit `718020c` on Mac: `dist/js` is Mach-O arm64; JS smoke `6*7 -> 42`; Context eval `1+1 -> 2`; Firefox 159 user agent and DOM object checks passed; crypto/subtle/digest APIs are present.
+- Darwin EC suite passed 72 fixed-vector/cross-verification checks. Candidate runtime archive contains 539 entries including `dist/js`, client dylib, Necko core, Necko QUIC, and donor xpcshell. Size: `102996109` bytes. SHA256: `51ca92f759aaf38835aac9e8526c4d231987f5e89254e7a8e97048563e9ee55e`.
+- Archive remains candidate-only until isolated install and promise-level WebCrypto gates complete; no production promotion is implied.
