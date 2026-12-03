@@ -20,3 +20,8 @@
 
 - On `home-macmini`, `ctypes.CDLL` loaded the arm64 Necko core and QUIC libraries. Three core exports and four QUIC exports loaded; `necko_quic_version()` returned `neqo-0.32.0/nss-3.131`.
 - Receipt: `~/ruyi/receipts/ruyijs-inner/darwin-necko-native.json`. Full RuyiJS shell/runtime acceptance remains open.
+
+## 2026-12-03 — Darwin candidate release lock and verification plan
+
+- Added candidate-only lock and gate plan in `ruyijs-inner/ci/darwin_arm64/`; it binds Firefox 159 commit, host, arm64 Necko core/QUIC hashes, required shell/runtime smoke, isolated install, and SHA256 inventory gates.
+- Candidate status remains `candidate-not-releasable` while ECDSA/ECDH, complete CoreText metrics/glyph support, ImageIO animation parity, and full `dist/js` link remain open.
