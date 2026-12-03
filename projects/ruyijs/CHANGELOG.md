@@ -43,3 +43,9 @@
 
 - Added `ci/darwin_arm64/verify_candidate.py` to the internal branch. Against the Mac `dist/necko_tls` directory it verified both locked native artifact hashes and reported `darwin_candidate_lock=valid`.
 - The verifier preserves `candidate-not-releasable`; it does not accept a missing `dist/js` or bypass the shell/WebCrypto gates.
+
+## 2026-12-03 — Darwin shell link and WebCrypto EC smoke
+
+- Validated Mac scratch checkout at internal commit `718020c`: `dist/js` is Mach-O arm64, `6*7` returned `42`, `Context.eval("1+1")` returned `2`, `navigator.userAgent` and `typeof document` returned expected values.
+- Darwin EC backend fixed-vector suite passed: 72 checks and OpenSSL cross-verification. P-256 ECDSA generate/sign/verify, tampered-signature rejection, P-256 ECDH both directions, and JWK export were exercised.
+- The complete runtime is not promoted yet: isolated runtime staging/install and promise-level WebCrypto smoke remain open; candidate lock stays `candidate-not-releasable`.
