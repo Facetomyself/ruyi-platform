@@ -30,3 +30,7 @@
 
 - Mac SDK CoreText/CoreGraphics probe passed for `CTFontCreatePathForGlyph` and an A8 `CGBitmapContext`; this validates the intended Darwin GlyphMask implementation surface without claiming glyph raster parity.
 - Native artifact receipt refreshed at `~/ruyi/receipts/ruyijs-inner/darwin-native-artifacts.json`. Complete shell link and WebCrypto/CoreText smoke remain open.
+
+## 2026-12-03 — Candidate lock source identity correction
+
+- Candidate Darwin lock now binds `source_tree` to maintained branch commit `19aaee7` (the native receipt/probe checkpoint) instead of an earlier documentation-only commit. Status remains `candidate-not-releasable` until the shell and smoke gates pass.
