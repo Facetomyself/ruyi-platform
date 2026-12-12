@@ -2,7 +2,7 @@
 
 本文按「为什么做这件事」组织，不是按 commit 顺序。每段说明：**遇到什么问题 → 怎么解决 → 得出什么结论**。
 
-平台与一级子模块共 **1579 个 commit**（platform 354 / ff-ruyijs 334 / ruyi-mcp 65 / ruyidom 25 / ruyihttp 190 / ruyijs 454 / ruyitrace 157；按本次平台维护前的父仓修订与六个 gitlink 统计，含 fork 历史，不含嵌套 Firefox）。
+平台与一级子模块共 **1597 个 commit**（platform 372 / ff-ruyijs 334 / ruyi-mcp 65 / ruyidom 25 / ruyihttp 190 / ruyijs 454 / ruyitrace 157；按本次平台维护前的父仓修订与六个 gitlink 统计，含 fork 历史，不含嵌套 Firefox）。
 
 R433：RuyiJS 发布两只 Linux ARM64 wheel，并用实际下载包验证安装。`oracle-reverse-dev` 正式入口已切换至 R433，完整 R432 回滚与恢复均经实测。[发布与部署回执](artifacts/receipts/ruyijs-linux-aarch64-product-r433/validation.json)。
 
@@ -192,7 +192,7 @@ RuyiDOM 现在是第六个一级 gitlink。平台与私有 runtime 的 DOM 直�
 
 | 项 | 值 |
 | --- | ---: |
-| 平台与一级子模块 commit | 1579 |
+| 平台与一级子模块 commit | 1597 |
 | 文档 | 56 篇（含本文）|
 | C++ 文件 | 62 |
 | 校验脚本 | 24 |
